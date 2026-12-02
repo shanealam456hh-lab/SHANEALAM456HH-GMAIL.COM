@@ -2,66 +2,83 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHANE ALAM - JAN SEVA KENDRA</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#f2f7f3;color:#222}
-header{background:#08783d;color:white;text-align:center;padding:22px 10px}
-nav{background:#075d32;padding:12px;text-align:center}
-nav a{color:white;margin:8px;text-decoration:none}
-.container{padding:15px;max-width:900px;margin:auto}
-.card{background:white;padding:16px;margin:12px 0;border-radius:10px;box-shadow:0 2px 7px #ccc}
-input,button{padding:12px;margin:6px 0;width:100%;box-sizing:border-box}
-button{background:#08783d;color:white;border:0;border-radius:6px}
-footer{text-align:center;background:#075d32;color:white;padding:15px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f7f2;color:#222}
+header{background:#08783d;color:white;text-align:center;padding:25px 10px}
+nav{background:#075d32;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
+main{max-width:900px;margin:auto;padding:14px}
+.card{background:white;padding:18px;margin:14px 0;border-radius:12px;box-shadow:0 2px 8px #ccc}
+h2{color:#08783d}
+input,button{width:100%;padding:13px;margin:7px 0;border-radius:7px}
+input{border:1px solid #aaa}
+button{background:#08783d;color:white;border:0;font-weight:bold;cursor:pointer}
+.delete{background:#bd2525}
+.service{border:1px solid #ddd;padding:12px;margin:8px 0;border-radius:8px}
 #adminPanel{display:none}
+#message{font-weight:bold}
+footer{background:#075d32;color:white;text-align:center;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>SHANE ALAM</h1>
-<h2>JAN SEVA KENDRA</h2>
-<p>आपका स्वागत है</p>
+<h2 style="color:white">JAN SEVA KENDRA</h2>
+<p>जन सेवा केंद्र में आपका स्वागत है</p>
 </header>
+
 <nav>
 <a href="#home">होम</a>
-<a href="#services">सभी सेवाएँ</a>
+<a href="#services">सेवाएँ</a>
 <a href="#admin">Admin Login</a>
 </nav>
-<div class="container" id="home">
-<div class="card">
-<h2>जन सेवा केंद्र</h2>
+
+<main>
+<section id="home" class="card">
+<h2>हमारे जन सेवा केंद्र में आपका स्वागत है</h2>
 <p>सरकारी एवं ऑनलाइन सेवाओं के लिए संपर्क करें।</p>
-</div>
-</div>
-<div class="container" id="services">
-<h2>हमारी सेवाएँ</h2>
+</section>
+
+<section id="services">
+<h2>हमारी ऑनलाइन सेवाएँ</h2>
 <div id="serviceList"></div>
-</div>
-<div class="container" id="admin">
-<div class="card">
+</section>
+
+<section id="admin" class="card">
 <h2>Admin Login</h2>
 <input id="email" type="email" placeholder="Admin Email">
 <input id="password" type="password" placeholder="Password">
 <button onclick="login()">Login करें</button>
 <p id="message"></p>
-</div>
-<div class="card" id="adminPanel">
+
+<div id="adminPanel">
 <h2>Admin Dashboard</h2>
-<p>आप लॉगिन हो गए हैं।</p>
-<input id="newService" placeholder="नई सेवा का नाम">
-<button onclick="addService()">सेवा जोड़ें</button>
+<p>आप सफलतापूर्वक लॉगिन हो गए हैं।</p>
+
+<h3>नई सेवा जोड़ें</h3>
+<input id="newService" placeholder="नई सेवा का नाम लिखें">
+<button onclick="addService()">नई सेवा जोड़ें</button>
+
+<h3>सेवाओं को मैनेज करें</h3>
+<div id="adminServices"></div>
+
 <button onclick="logout()">Logout</button>
 </div>
-</div>
+</section>
+</main>
+
 <footer>
-<p>SHANE ALAM – JAN SEVA KENDRA</p>
-<p>जिला संभल, उत्तर प्रदेश</p>
+<p>SHANE ALAM - JAN SEVA KENDRA</p>
+<p>जिला संभल, उत्तर प्रदेश - 244302</p>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 const firebaseConfig = {
 apiKey: "AIzaSyBBAUbR7JyImX8_k5S7TzwgEMvOL6pU6Yo",
@@ -75,9 +92,8 @@ measurementId: "G-T7REH6SLTJ"
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
-const db = firebase.firestore();
 
-const defaultServices = [
+let services = [
 "आधार कार्ड सेवा",
 "पैन कार्ड सेवा",
 "आयुष्मान कार्ड",
@@ -88,40 +104,75 @@ const defaultServices = [
 "मृत्यु प्रमाण पत्र",
 "राशन कार्ड",
 "वोटर कार्ड",
-"बिजली बिल भुगतान",
-"ऑनलाइन आवेदन सहायता"
+"बिजली बिल भुगतान"
 ];
 
-const serviceList = document.getElementById("serviceList");
 function showServices(){
-serviceList.innerHTML="";
-defaultServices.forEach(service=>{
+const list=document.getElementById("serviceList");
+const adminList=document.getElementById("adminServices");
+list.innerHTML="";
+adminList.innerHTML="";
+
+services.forEach((service,index)=>{
 const div=document.createElement("div");
-div.className="card";
+div.className="service";
 div.textContent=service;
-serviceList.appendChild(div);
+list.appendChild(div);
+
+const item=document.createElement("div");
+item.className="service";
+const name=document.createElement("span");
+name.textContent=service;
+item.appendChild(name);
+
+const btn=document.createElement("button");
+btn.className="delete";
+btn.textContent="सेवा हटाएँ";
+btn.onclick=()=>removeService(index);
+item.appendChild(btn);
+adminList.appendChild(item);
 });
 }
-showServices();
 
 function login(){
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 const message=document.getElementById("message");
-if(!email || !password){message.textContent="Email और Password भरें";return;}
+
+if(!email||!password){
+message.textContent="Email और Password भरें";
+return;
+}
+
 auth.signInWithEmailAndPassword(email,password)
-.then(()=>{message.textContent="Login सफल";document.getElementById("adminPanel").style.display="block";})
-.catch(error=>{message.textContent="Login नहीं हुआ: "+error.message;});
+.then(()=>{
+message.textContent="Login सफल हुआ";
+document.getElementById("adminPanel").style.display="block";
+})
+.catch(error=>{
+message.textContent="Login Error: "+error.message;
+});
 }
 
 function addService(){
-const name=document.getElementById("newService").value.trim();
+if(!auth.currentUser){
+alert("पहले Admin Login करें");
+return;
+}
+const input=document.getElementById("newService");
+const name=input.value.trim();
 if(!name)return;
-const div=document.createElement("div");
-div.className="card";
-div.textContent=name;
-serviceList.appendChild(div);
-document.getElementById("newService").value="";
+services.push(name);
+input.value="";
+showServices();
+}
+
+function removeService(index){
+if(!auth.currentUser)return;
+if(confirm("क्या आप यह सेवा हटाना चाहते हैं?")){
+services.splice(index,1);
+showServices();
+}
 }
 
 function logout(){
@@ -130,9 +181,12 @@ document.getElementById("adminPanel").style.display="none";
 document.getElementById("message").textContent="Logout हो गया";
 });
 }
+
 auth.onAuthStateChanged(user=>{
 document.getElementById("adminPanel").style.display=user?"block":"none";
 });
+
+showServices();
 </script>
 </body>
 </html>
