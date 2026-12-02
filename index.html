@@ -47,7 +47,29 @@ footer{background:#075d32;color:white;text-align:center;padding:20px}
 <h2>हमारी ऑनलाइन सेवाएँ</h2>
 <div id="serviceList"></div>
 </section>
+<!-- आवेदन फॉर्म -->
+<div class="card">
+<h2>ऑनलाइन आवेदन फॉर्म</h2>
 
+<form id="testForm">
+
+<label>पूरा नाम</label>
+<input type="text" id="customerName"
+placeholder="अपना नाम लिखें" required>
+
+<label>पूरा पता</label>
+<input type="text" id="customerAddress"
+placeholder="अपना पता लिखें" required>
+
+<label>मोबाइल नंबर</label>
+<input type="tel" id="customerMobile"
+placeholder="मोबाइल नंबर लिखें"
+pattern="[0-9]{10}" required>
+
+<button type="submit">आवेदन जमा करें</button>
+
+</form>
+</div>
 <section id="admin" class="card">
 <h2>Admin Login</h2>
 <input id="email" type="email" placeholder="Admin Email">
