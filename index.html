@@ -4,9 +4,135 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SHANE ALAM - JAN SEVA KENDRA</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f2f7f3;color:#222}
+header{background:#08783d;color:white;text-align:center;padding:22px 10px}
+nav{background:#075d32;padding:12px;text-align:center}
+nav a{color:white;margin:8px;text-decoration:none}
+.container{padding:15px;max-width:900px;margin:auto}
+.card{background:white;padding:16px;margin:12px 0;border-radius:10px;box-shadow:0 2px 7px #ccc}
+input,button{padding:12px;margin:6px 0;width:100%;box-sizing:border-box}
+button{background:#08783d;color:white;border:0;border-radius:6px}
+footer{text-align:center;background:#075d32;color:white;padding:15px}
+#adminPanel{display:none}
+</style>
 </head>
 <body>
-<h1>SHANE ALAM - JAN SEVA KENDRA</h1>
-<h2>जन सेवा केंद्र में आपका स्वागत है</h2>
+<header>
+<h1>SHANE ALAM</h1>
+<h2>JAN SEVA KENDRA</h2>
+<p>आपका स्वागत है</p>
+</header>
+<nav>
+<a href="#home">होम</a>
+<a href="#services">सभी सेवाएँ</a>
+<a href="#admin">Admin Login</a>
+</nav>
+<div class="container" id="home">
+<div class="card">
+<h2>जन सेवा केंद्र</h2>
+<p>सरकारी एवं ऑनलाइन सेवाओं के लिए संपर्क करें।</p>
+</div>
+</div>
+<div class="container" id="services">
+<h2>हमारी सेवाएँ</h2>
+<div id="serviceList"></div>
+</div>
+<div class="container" id="admin">
+<div class="card">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login करें</button>
+<p id="message"></p>
+</div>
+<div class="card" id="adminPanel">
+<h2>Admin Dashboard</h2>
+<p>आप लॉगिन हो गए हैं।</p>
+<input id="newService" placeholder="नई सेवा का नाम">
+<button onclick="addService()">सेवा जोड़ें</button>
+<button onclick="logout()">Logout</button>
+</div>
+</div>
+<footer>
+<p>SHANE ALAM – JAN SEVA KENDRA</p>
+<p>जिला संभल, उत्तर प्रदेश</p>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+apiKey: "AIzaSyBBAUbR7JyImX8_k5S7TzwgEMvOL6pU6Yo",
+authDomain: "shane-alam-janseva.firebaseapp.com",
+projectId: "shane-alam-janseva",
+storageBucket: "shane-alam-janseva.firebasestorage.app",
+messagingSenderId: "737229938536",
+appId: "1:737229938536:web:8208ec31f933d6fd5f80dd",
+measurementId: "G-T7REH6SLTJ"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const defaultServices = [
+"आधार कार्ड सेवा",
+"पैन कार्ड सेवा",
+"आयुष्मान कार्ड",
+"आय प्रमाण पत्र",
+"जाति प्रमाण पत्र",
+"निवास प्रमाण पत्र",
+"जन्म प्रमाण पत्र",
+"मृत्यु प्रमाण पत्र",
+"राशन कार्ड",
+"वोटर कार्ड",
+"बिजली बिल भुगतान",
+"ऑनलाइन आवेदन सहायता"
+];
+
+const serviceList = document.getElementById("serviceList");
+function showServices(){
+serviceList.innerHTML="";
+defaultServices.forEach(service=>{
+const div=document.createElement("div");
+div.className="card";
+div.textContent=service;
+serviceList.appendChild(div);
+});
+}
+showServices();
+
+function login(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const message=document.getElementById("message");
+if(!email || !password){message.textContent="Email और Password भरें";return;}
+auth.signInWithEmailAndPassword(email,password)
+.then(()=>{message.textContent="Login सफल";document.getElementById("adminPanel").style.display="block";})
+.catch(error=>{message.textContent="Login नहीं हुआ: "+error.message;});
+}
+
+function addService(){
+const name=document.getElementById("newService").value.trim();
+if(!name)return;
+const div=document.createElement("div");
+div.className="card";
+div.textContent=name;
+serviceList.appendChild(div);
+document.getElementById("newService").value="";
+}
+
+function logout(){
+auth.signOut().then(()=>{
+document.getElementById("adminPanel").style.display="none";
+document.getElementById("message").textContent="Logout हो गया";
+});
+}
+auth.onAuthStateChanged(user=>{
+document.getElementById("adminPanel").style.display=user?"block":"none";
+});
+</script>
 </body>
 </html>
