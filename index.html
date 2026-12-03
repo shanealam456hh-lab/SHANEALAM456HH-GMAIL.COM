@@ -215,3 +215,63 @@ showServices();
 </body>
 </html>
 <script>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALI PAN CARD SERVICE</title>
+</head>
+<body>
+  <h2>ग्राहक का नाम</h2>
+
+  <input
+    type="text"
+    id="fullName"
+    placeholder="अपना पूरा नाम लिखें"
+  >
+
+  <button id="saveBtn">Save करें</button>
+
+  <p id="message"></p>
+
+  <script type="module">
+    import {
+      addDoc,
+      collection,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // अपनी Firebase configuration वाली फाइल से db import करें
+    import { db } from "./firebase.js";
+
+    document.getElementById("saveBtn")
+      .addEventListener("click", async () => {
+
+        const fullName = document
+          .getElementById("fullName")
+          .value.trim();
+
+        const message = document.getElementById("message");
+
+        if (!fullName) {
+          message.textContent = "कृपया अपना नाम लिखें।";
+          return;
+        }
+
+        try {
+          await addDoc(collection(db, "applications"), {
+            fullName: fullName,
+            createdAt: serverTimestamp()
+          });
+
+          message.textContent = "नाम सफलतापूर्वक सेव हो गया!";
+          document.getElementById("fullName").value = "";
+
+        } catch (error) {
+          message.textContent = "सेव नहीं हुआ: " + error.message;
+        }
+      });
+  </script>
+</body>
+</html>
